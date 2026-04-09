@@ -291,6 +291,89 @@ def categorize_procedure_type(procedimiento) -> str:
     return 'Otro'
 
 
+def transform_cgr_data(df: pd.DataFrame, source_file: str) -> pd.DataFrame:
+    """Transform CGR-specific data with business rules.
+    
+    Handles CGR CSV formats which have different column names than INEC.
+    
+    Args:
+        df: Input DataFrame from CGR source.
+        source_file: Source filename.
+    
+    Returns:
+        Transformed DataFrame with standardized columns.
+    """
+    df_transformed = pd.DataFrame()
+    
+    # Find columns by position/index rather than name (due to encoding issues)
+    # CGR CSV columns: 0=Año, 1=Institución, 3=Número de Procedimiento, 
+    #                  4=Tipo de procedimiento, 5=Objeto contractual, 8-9=Monto
+    
+    # Try to find year column (index 0 usually)
+    if len(df.columns) > 0:
+        # Column 0 is typically "Año"
+        year_col = df.iloc[:, 0]
+        # Convert to numeric, handling any string format
+        try:
+            df_transformed['AÑO'] = pd.to_numeric(year_col, errors='coerce')
+        except:
+            df_transformed['AÑO'] = None
+    
+    # Column 1 is usually institución
+    if len(df.columns) > 1:
+        df_transformed['ENCARGADO_PROVEDURIA'] = df.iloc[:, 1].apply(clean_text)
+    
+    # Column 3 is usually número de procedimiento
+    if len(df.columns) > 3:
+        df_transformed['NUMERO_PROCEDIMIENTO'] = df.iloc[:, 3].astype(str)
+    
+    # Column 4 is tipo de procedimiento
+    if len(df.columns) > 4:
+        tipo_proc = df.iloc[:, 4].astype(str).apply(categorize_procedure_type)
+        df_transformed['TIPO_PROCEDIMIENTO'] = tipo_proc
+    
+    # Column 5 is objeto contractual
+    if len(df.columns) > 5:
+        df_transformed['OBJETO_CONTRACTUAL'] = df.iloc[:, 5].apply(clean_text)
+    
+    # Column 8 or 9 is monto adjudicado (take the first one available)
+    monto_col = None
+    for idx in [8, 9]:
+        if len(df.columns) > idx:
+            monto_raw = df.iloc[:, idx]
+            # Check if it's a string with dots as thousands separator
+            if monto_raw.dtype == 'object':
+                # Convert "13.516.067" to 13516067
+                monto_clean = monto_raw.astype(str).str.replace('.', '', regex=False)
+                monto_numeric = pd.to_numeric(monto_clean, errors='coerce')
+                if monto_numeric.notna().any():
+                    monto_col = monto_numeric
+                    break
+            else:
+                monto_col = pd.to_numeric(monto_raw, errors='coerce')
+                break
+    
+    if monto_col is not None:
+        df_transformed['MONTO_NUMERICO'] = monto_col
+    else:
+        df_transformed['MONTO_NUMERICO'] = None
+    
+    # Mark as completed if has amount
+    if 'MONTO_NUMERICO' in df_transformed.columns:
+        df_transformed['COMPLETADO'] = df_transformed['MONTO_NUMERICO'].notna() & (df_transformed['MONTO_NUMERICO'] > 0)
+    else:
+        df_transformed['COMPLETADO'] = False
+    
+    # Add source tracking
+    df_transformed['FUENTE'] = source_file
+    df_transformed['GRUPO_FUENTE'] = 'cgr'
+    
+    print(f"  Transformado: {len(df_transformed)} registros")
+    print(f"  Columnas: {list(df_transformed.columns)}")
+    
+    return df_transformed
+
+
 def transform_data(df: pd.DataFrame, source_file: str, source_group: str = 'otros') -> pd.DataFrame:
     """Transform data with business rules.
     
@@ -488,19 +571,24 @@ def load_data(conn: sqlite3.Connection, df: pd.DataFrame, source_file: str, sour
     proc_cols = [c for c in df.columns if c in ['NUMERO_PROCEDIMIENTO', 'NUMERO']]
     if proc_cols:
         proc_col = proc_cols[0]
-        cols_to_use = [proc_col, 'OBJETO_CONTRACTUAL']
+        cols_to_use = [proc_col]
+        if 'OBJETO_CONTRACTUAL' in df.columns:
+            cols_to_use.append('OBJETO_CONTRACTUAL')
         if 'TIPO_PROCEDIMIENTO' in df.columns:
             cols_to_use.append('TIPO_PROCEDIMIENTO')
-        proc_df = df[cols_to_use].drop_duplicates()
-        for _, row in proc_df.iterrows():
-            try:
-                tipo_proc = row.get('TIPO_PROCEDIMIENTO') if 'TIPO_PROCEDIMIENTO' in df.columns else None
-                cursor.execute(
-                    "INSERT OR IGNORE INTO dim_procedimiento (numero_procedimiento, tipo_procedimiento, objeto_contractual) VALUES (?, ?, ?)",
-                    (str(row[proc_col]), tipo_proc, row.get('OBJETO_CONTRACTUAL'))
-                )
-            except Exception:
-                pass
+        
+        if cols_to_use:
+            proc_df = df[cols_to_use].drop_duplicates()
+            for _, row in proc_df.iterrows():
+                try:
+                    tipo_proc = row.get('TIPO_PROCEDIMIENTO') if 'TIPO_PROCEDIMIENTO' in df.columns else None
+                    objeto = row.get('OBJETO_CONTRACTUAL') if 'OBJETO_CONTRACTUAL' in df.columns else None
+                    cursor.execute(
+                        "INSERT OR IGNORE INTO dim_procedimiento (numero_procedimiento, tipo_procedimiento, objeto_contractual) VALUES (?, ?, ?)",
+                        (str(row[proc_col]), tipo_proc, objeto)
+                    )
+                except Exception:
+                    pass
     
     if 'COD_BIEN_SERVICIO' in df.columns:
         cols_to_use = ['COD_BIEN_SERVICIO', 'CATEGORIA_PRODUCTO']
@@ -656,7 +744,8 @@ def run_etl():
         total_records = 0
         for csv_info in csv_files:
             csv_file = csv_info['path']
-            print(f"\nProcesando: [{csv_info['source_group']}] {csv_file.name}")
+            source_group = csv_info['source_group']
+            print(f"\nProcesando: [{source_group}] {csv_file.name}")
             
             df = extract_data(csv_file)
             
@@ -664,9 +753,13 @@ def run_etl():
                 print(f"  Saltando archivo vacío o con errores")
                 continue
             
-            df_transformed = transform_data(df, csv_file.name)
+            # Use source-specific transformation
+            if source_group == 'cgr':
+                df_transformed = transform_cgr_data(df, csv_file.name)
+            else:
+                df_transformed = transform_data(df, csv_file.name, source_group)
             
-            load_data(conn, df_transformed, csv_file.name, csv_info['source_group'])
+            load_data(conn, df_transformed, csv_file.name, source_group)
             
             total_records += len(df_transformed)
         

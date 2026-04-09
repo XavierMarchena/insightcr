@@ -259,48 +259,135 @@ def get_sources_for_group(grupo_fuente: str):
 
 
 @st.cache_data(ttl=60)
-def get_source_metadata():
-    """Get metadata about each source for display purposes.
+def get_source_data_profile(selected_source='Todos'):
+    """Analyze what data dimensions are available for the selected source.
     
-    Returns a dict with source info: record count, year range, data availability.
+    Returns a dict with available data dimensions and their counts.
     """
     if not os.path.exists(DB_PATH):
         return {}
     
     conn = sqlite3.connect(DB_PATH)
+    
     try:
-        df = pd.read_sql_query("""
+        # Build query based on source
+        fuente_where = ""
+        fuente_params = ()
+        if selected_source != 'Todos':
+            fuente_where = " WHERE f.nombre_fuente = ?"
+            fuente_params = (selected_source,)
+        
+        fuente_join = ""
+        if selected_source != 'Todos':
+            fuente_join = " JOIN dim_fuente f ON fc.fuente_id = f.fuente_id"
+        
+        # Get counts for each dimension
+        query = f"""
             SELECT 
-                f.nombre_fuente,
-                COUNT(fc.hecho_id) as num_registros,
-                MIN(t.año) as anio_min,
-                MAX(t.año) as anio_max,
+                COUNT(*) as total_registros,
+                SUM(CASE WHEN fc.monto_adjudicado IS NOT NULL AND fc.monto_adjudicado > 0 THEN 1 ELSE 0 END) as tiene_monto,
+                COUNT(DISTINCT CASE WHEN t.año IS NOT NULL THEN t.año END) as tiene_años,
+                COUNT(DISTINCT CASE WHEN t.mes IS NOT NULL AND t.mes > 0 THEN 1 END) as tiene_meses,
+                COUNT(DISTINCT CASE WHEN pr.tipo_procedimiento IS NOT NULL THEN pr.procedimiento_id END) as tiene_procedimientos,
+                COUNT(DISTINCT CASE WHEN pr.objeto_contractual IS NOT NULL THEN pr.procedimiento_id END) as tiene_objeto,
                 COUNT(DISTINCT CASE WHEN p.categoria_producto IS NOT NULL THEN p.producto_id END) as tiene_categorias,
-                COUNT(DISTINCT CASE WHEN pv.nombre_proveedor IS NOT NULL THEN pv.proveedor_id END) as tiene_proveedores
-            FROM dim_fuente f
-            LEFT JOIN fact_compras fc ON f.fuente_id = fc.fuente_id
+                COUNT(DISTINCT CASE WHEN pv.nombre_proveedor IS NOT NULL THEN pv.proveedor_id END) as tiene_proveedores,
+                COUNT(DISTINCT CASE WHEN e.nombre_encargado IS NOT NULL THEN e.encargado_id END) as tiene_encargados,
+                COUNT(DISTINCT CASE WHEN fc.numero_contrato IS NOT NULL THEN 1 END) as tiene_contratos
+            FROM fact_compras fc
             LEFT JOIN dim_tiempo t ON fc.tiempo_id = t.tiempo_id
+            LEFT JOIN dim_procedimiento pr ON fc.procedimiento_id = pr.procedimiento_id
             LEFT JOIN dim_producto p ON fc.producto_id = p.producto_id
             LEFT JOIN dim_proveedor pv ON fc.proveedor_id = pv.proveedor_id
-            GROUP BY f.nombre_fuente
-            HAVING COUNT(fc.hecho_id) > 0
-        """, conn)
+            LEFT JOIN dim_encargado e ON fc.encargado_id = e.encargado_id
+            {fuente_join}
+            {fuente_where}
+        """
         
-        metadata = {}
-        for _, row in df.iterrows():
-            metadata[row['nombre_fuente']] = {
-                'records': row['num_registros'],
-                'year_min': row['anio_min'],
-                'year_max': row['anio_max'],
-                'has_categories': row['tiene_categorias'] > 0,
-                'has_providers': row['tiene_proveedores'] > 0
-            }
-        return metadata
+        df = pd.read_sql_query(query, conn, params=fuente_params)
+        
+        if df.empty:
+            return {}
+        
+        row = df.iloc[0]
+        
+        profile = {
+            'total_registros': row['total_registros'],
+            'has_monto': row['tiene_monto'] > 0,
+            'has_años': row['tiene_años'] > 0,
+            'has_meses': row['tiene_meses'] > 0,
+            'has_procedimientos': row['tiene_procedimientos'] > 0,
+            'has_objeto': row['tiene_objeto'] > 0,
+            'has_categorias': row['tiene_categorias'] > 0,
+            'has_proveedores': row['tiene_proveedores'] > 0,
+            'has_encargados': row['tiene_encargados'] > 0,
+            'has_contratos': row['tiene_contratos'] > 0,
+            'num_años': row['tiene_años'],
+            'num_proveedores': row['tiene_proveedores'],
+            'num_categorias': row['tiene_categorias'],
+        }
+        
+        return profile
+        
     except Exception as e:
-        print(f"Error getting source metadata: {e}")
+        print(f"Error getting source profile: {e}")
         return {}
     finally:
         conn.close()
+
+
+def get_available_views(profile):
+    """Determine which views to show based on available data.
+    
+    Args:
+        profile: Data profile from get_source_data_profile()
+    
+    Returns:
+        List of view names that can be displayed
+    """
+    views = []
+    
+    if profile.get('total_registros', 0) == 0:
+        return views
+    
+    # Always available: Overview/Dashboard
+    views.append('overview')
+    
+    # Temporal views
+    if profile.get('has_años', False):
+        views.append('evolucion_anual')
+    if profile.get('has_meses', False):
+        views.append('evolucion_mensual')
+    
+    # Categorical views
+    if profile.get('has_procedimientos', False):
+        views.append('procedimientos')
+    if profile.get('has_categorias', False):
+        views.append('categorias')
+    if profile.get('has_proveedores', False):
+        views.append('proveedores')
+    if profile.get('has_encargados', False):
+        views.append('encargados')
+    
+    # Data details
+    views.append('datos')
+    
+    return views
+
+
+def get_view_title(view_name, profile):
+    """Get user-friendly title for view based on available data."""
+    titles = {
+        'overview': '📊 Resumen General',
+        'evolucion_anual': '📈 Evolución por Año',
+        'evolucion_mensual': '📅 Tendencia Mensual',
+        'procedimientos': '📋 Tipos de Procedimiento',
+        'categorias': '🏷️ Categorías de Producto',
+        'proveedores': '🤝 Proveedores',
+        'encargados': '👤 Encargados',
+        'datos': '📋 Datos Detallados'
+    }
+    return titles.get(view_name, view_name)
 
 
 @st.cache_data(ttl=60)  # Cache for 60 seconds to allow data refresh
@@ -927,6 +1014,45 @@ def show_monthly_trend(data):
     
     st.plotly_chart(fig, use_container_width=True)
 
+def show_encargados_chart(data):
+    """Muestra gráfico de encargados/responsables"""
+    st.markdown("### 👤 Encargados/Responsables")
+    
+    df = data.get('encargados', pd.DataFrame()).dropna()
+    
+    if df.empty:
+        st.warning("No hay datos de encargados disponibles")
+        return
+    
+    # Add formatted columns
+    df = df.head(15).copy()
+    df['monto_formatted'] = df['monto_total'].apply(format_currency_es)
+    df['procedimientos_formatted'] = df['num_procedimientos'].apply(format_number_es)
+    
+    fig = px.bar(
+        df,
+        x='monto_total',
+        y='nombre_encargado',
+        orientation='h',
+        title="Top 15 Encargados por Monto",
+        color='monto_total',
+        color_continuous_scale='Purples',
+        custom_data=['monto_formatted', 'procedimientos_formatted']
+    )
+    
+    fig.update_layout(
+        height=500,
+        xaxis_title="Monto (CRC)",
+        yaxis_title="Encargado",
+        showlegend=False
+    )
+    
+    fig.update_traces(
+        hovertemplate="<b>%{y}</b><br>Monto: %{customdata[0]}<br>Procedimientos: %{customdata[1]}<br><extra></extra>"
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+
 def show_data_table(data):
     """Muestra tabla de datos"""
     st.markdown("### 📋 Detalle de Compras")
@@ -1053,6 +1179,16 @@ def main():
     st.session_state.selected_source = selected_source
     st.session_state.selected_group = selected_group
     
+    # Get data profile for the selected source
+    profile = get_source_data_profile(selected_source)
+    
+    # Determine available views based on data profile
+    available_views = get_available_views(profile)
+    
+    if not available_views:
+        st.warning("No hay datos disponibles para la selección actual.")
+        return
+    
     # Cargar datos con filtro de fuente
     data = load_data(selected_source)
     
@@ -1068,49 +1204,65 @@ def main():
         """)
         return
     
-    # Menú de navegación
+    # Create dynamic menu based on available views
+    view_titles = [get_view_title(v, profile) for v in available_views]
+    
+    # Menú de navegación dinámico
     menu = st.sidebar.radio(
         "Seleccionar Vista",
-        ["📊 Dashboard Principal", "📈 Análisis Temporal", "🏷️ Categorías", 
-         "🤝 Proveedores", "📋 Procedimientos", "📋 Datos Detallados"]
+        view_titles
     )
     
+    # Map title back to view name
+    view_map = {get_view_title(v, profile): v for v in available_views}
+    selected_view = view_map.get(menu, 'overview')
+    
     # Mostrar contenido según selección
-    if menu == "📊 Dashboard Principal":
+    if selected_view == 'overview':
         show_kpis(data)
         
+        # Show charts based on available data
         col1, col2 = st.columns(2)
         with col1:
-            show_evolution_chart(data)
+            if profile.get('has_años', False):
+                show_evolution_chart(data)
         with col2:
-            show_procedure_type_chart(data)
+            if profile.get('has_procedimientos', False):
+                show_procedure_type_chart(data)
         
-        show_category_chart(data)
+        if profile.get('has_categorias', False):
+            show_category_chart(data)
         
-    elif menu == "📈 Análisis Temporal":
+    elif selected_view == 'evolucion_anual':
         show_evolution_chart(data)
+        
+    elif selected_view == 'evolucion_mensual':
         show_monthly_trend(data)
         
-    elif menu == "🏷️ Categorías":
+    elif selected_view == 'categorias':
         show_category_chart(data)
         
-    elif menu == "🤝 Proveedores":
+    elif selected_view == 'proveedores':
         show_providers_chart(data)
         
-        st.markdown("### 📊 Tabla de Proveedores")
-        df = data['proveedores'].head(15).copy()
-        # Format for display
-        df['monto_total'] = df['monto_total'].apply(format_currency_es)
-        df['num_contratos'] = df['num_contratos'].apply(format_number_es)
-        st.dataframe(
-            df,
-            use_container_width=True
-        )
+        if profile.get('has_proveedores', False):
+            st.markdown("### 📊 Tabla de Proveedores")
+            df = data['proveedores'].head(15).copy()
+            if not df.empty:
+                df['monto_total'] = df['monto_total'].apply(format_currency_es)
+                df['num_contratos'] = df['num_contratos'].apply(format_number_es)
+                st.dataframe(
+                    df,
+                    use_container_width=True
+                )
         
-    elif menu == "📋 Procedimientos":
+    elif selected_view == 'procedimientos':
         show_procedure_type_chart(data)
         
-    elif menu == "📋 Datos Detallados":
+    elif selected_view == 'encargados':
+        show_encargados_chart(data)
+        
+    elif selected_view == 'datos':
         show_data_table(data)
     
     # Footer
