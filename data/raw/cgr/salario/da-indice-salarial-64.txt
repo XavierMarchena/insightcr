@@ -1,0 +1,166 @@
+{
+  "rows" : [
+    {
+      "Clase" : "Trabajador Auxiliar",
+      "Categoría" : "1",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Conductor",
+      "Categoría" : "2",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Mensajero",
+      "Categoría" : "2",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Oficial de Seguridad",
+      "Categoría" : "2",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Oficinista",
+      "Categoría" : "3",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Supervisor de Seguridad",
+      "Categoría" : "3",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Trabajador Especializado 1",
+      "Categoría" : "3",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Secretaria",
+      "Categoría" : "4",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Trabajador Especializado 2",
+      "Categoría" : "4",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Supervisor Administrativo",
+      "Categoría" : "5",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Auxiliar de Fiscalizador",
+      "Categoría" : "6",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Secretaria de Gerencia",
+      "Categoría" : "6",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Secretaria de Despacho",
+      "Categoría" : "7",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Fiscalizador Asistente",
+      "Categoría" : "8",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Fiscalizador Asociado",
+      "Categoría" : "9",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Fiscalizador",
+      "Categoría" : "10",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Asistente",
+      "Categoría" : "11",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Asistente Técnico",
+      "Categoría" : "11",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Oficial de Seguridad de la Inf",
+      "Categoría" : "11",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Jefe de Unidad",
+      "Categoría" : "12",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Asesor",
+      "Categoría" : "13",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Auditor Interno",
+      "Categoría" : "13",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Gerente de Área/Asociado",
+      "Categoría" : "13",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Gerente de Área/Asociado",
+      "Categoría" : "13",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Gerente de División",
+      "Categoría" : "14",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Subcontralor (a) General",
+      "Categoría" : "15",
+      "Salario Global
+Definitivo" : null
+    },
+    {
+      "Clase" : "Contralor (a) General",
+      "Categoría" : "16",
+      "Salario Global
+Definitivo" : null
+    }
+  ]
+}

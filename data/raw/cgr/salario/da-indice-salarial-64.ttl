@@ -1,0 +1,338 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix pav:     <http://pav-ontology.github.io/pav/> .
+@prefix dqv:     <http://www.w3.org/ns/dqv#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix :        <http://data.mycity.example.com/ns#> .
+
+# Datos del proceso de Declaración Jurada de Bienes en la CGR
+https://www.cgr.go.cr/01-da-cgr-is.html
+  a dcat:Dataset;
+  dcterms:title "Índice Salarial No. 64 de la Contraloría General de la República";
+  dcterms:description "Índice Salarial según resolución R-DC-00079-2023 del 08 de setiembre del 2023. Rige a partir del 08 de setiembre del 2023";
+  dcat:keyword "contraloría", "índice salarial", "salario", "remuneración";
+  dcterms:issued "2023-09-08"^^xsd:date;
+  dcat:contactPoint <https://www.cgr.go.cr/01-contacto.html>;
+  dcterms:temporal :periodo;
+  dcterms:spatial <https://www.google.es/maps/place/Contralor%C3%ADa+General+de+la+Rep%C3%BAblica/@9.93213,-84.1038237,17z/data=!3m1!4b1!4m5!3m4!1s0x8fa0fcacceaf84a5:0x7cdee641f3bb0c4e!8m2!3d9.93213!4d-84.101635>;
+  dcterms:publisher <https://www.cgr.go.cr/>;
+  dcterms:accrualPeriodicity [ rdfs:label "Mensual"];
+  dcat:theme :salario-base;
+  dcat:theme :anualidad;
+  dcat:theme :salario-unico;
+  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es.html>;
+  dcterms:conformsTo "ISO 8601";
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/da-indice-salarial-64.ttl>;
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/da-indice-salarial-64.csv>;
+  dcterms:creator :cgr;
+  owl:versionInfo "1.0";
+  pav:version "1.0".
+  
+:periodo ex:start "2021-01-01"^^dcterms:W3CDTF ;
+         ex:end "2023-09-08"^^dcterms:W3CDTF ;
+		 
+--------------------------------------------antes------------------------------
+# A mini SKOS concept scheme to cover the themes
+:salario-base a skos:Concept;
+  skos:broader :anualidad, :salario-unico;
+  skos:inScheme :indice-salarial;
+  skos:prefLabel "Salario Base".
+
+:indice-salarial a skos:ConceptScheme ;
+  skos:prefLabel "Índice Salarial".
+  
+:anualidad a skos:Concept
+  skos:broader :salario-base, :salario-unico;
+  skos:inScheme :indice-salarial;
+  skos:prefLabel "Anualidad".
+  
+:salario-unico a skos:Concept;
+  skos:broader :salario-base, :anualidad;
+  skos:inScheme :indice-salarial;
+  skos:prefLabel "Salario único".
+ 
+------------------------------------despues--------------------------------------------------------- 
+  # A mini SKOS concept scheme to cover the themes
+:clase a skos:Concept;
+  skos:broader :salario-global
+  skos:inScheme :indice-salarial;
+  skos:prefLabel "Clase".
+
+:indice-salarial a skos:ConceptScheme ;
+  skos:prefLabel "Índice Salarial".
+  
+:categoria a skos:Concept
+  skos:broader :categoria;
+  skos:inScheme :categoria;
+  skos:prefLabel "Categoría".
+  
+:salario-global a skos:Concept;
+  skos:broader :salario-global;
+  skos:inScheme :indice-salarial;
+  skos:prefLabel "Salario Global".
+--------------------------------------------------------------------------------------------------------
+
+# Acerca de la CGR
+<https://www.cgr.go.cr/> a foaf:Organization, prov:Agent;
+  foaf:name "Contraloría General de la República de Costa Rica".
+
+:cgr a foaf:Person, prov:Agent;
+  foaf:givenName "Contraloría General de la República";
+  foaf:mbox "mailto:adm_web@cgr.go.cr";
+  prov:actedOnBehalfOf <https://www.cgr.go.cr/>.
+
+# Conjunto de datos - formato CSV
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/da-indice-salarial-64.csv>
+  a dcat:Distribution;
+  dcterms:title "CSV conjunto de datos del índice salarial no. 64";
+  dcterms:description "CSV conjunto de datos del índice salarial no. 64 de la CGR, según resolución R-DC-00079-2023 del 08 de setiembre del 2023.";
+  dcterms:license <http://creativecommons.org/licenses/by-sa/3.0/>;
+  dcat:mediaType "text/csv";
+  dcat:downloadURL <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/da-indice-salarial-64.csv>;
+  dqv:hasQualityMeasurement :measure1, :measure2.
+
+# Definition of Measures
+:measure1 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/da-indice-salarial-64.csv>;
+  dqv:isMeasurementOf :downloadURLAvailabilityMetric;
+  dqv:value "true"^^xsd:boolean.
+
+:measure2 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/da-indice-salarial-64.csv>;
+  dqv:isMeasurementOf :csvCompletenessMetric;
+  dqv:value "1"^^xsd:double.
+
+# Definition of dimensions and metrics
+:availability a dqv:Dimension;
+  skos:prefLabel "Disponibilidad"@es;
+  skos:definition "La disponibilidad de un conjunto de datos se refiere a cuáles datos (o porción de ellos) están disponibles para su uso dentro del conjunto."@es;
+  dqv:inCategory :accessibility.
+
+:completeness a dqv:Dimension;
+  skos:prefLabel "Completitudo"@es;
+  skos:definition "La completitud se refiere al grado en el cual toda la información requerida es presentada en un conjunto de datos en particular."@es;
+  dqv:inCategory :intrinsicDimensions.
+
+:downloadURLAvailabilityMetric a dqv:Metric;
+  skos:definition "Verifica si el enlace de descarga está disponible."@es;
+  dqv:inDimension :availability.
+
+:csvCompletenessMetric a dqv:Metric;
+  skos:definition "Relación entre el número de objetos representados en el archivo csv y el número de objetos que se esperan estén representados de acuerdo al alcance declarado en el conjunto de datos."@es;
+  dqv:inDimension :completeness.
+
+
+# RDF generado a partir de los datos
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/trabajador-auxiliar>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "1"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Trabajador Auxiliar";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "420150"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/conductor>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "2"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Conductor";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "447350"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/mensajero>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "2"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Mensajero";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "447350"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/oficial-de-seguridad>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "2"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Oficial de Seguridad";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "447350"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/oficinista>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "3"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Oficinista";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "476050"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/supervisor-de-seguridad>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "3"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Supervisor de Seguridad";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "476050"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/trabajador-especializado-1>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "3"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Trabajador Especializado 1";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "476050"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/secretaria>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "4"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Secretaria";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "500450"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/trabajador-especializado-2>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "4"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Trabajador Especializado 2";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "500450"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/supervisor-administrativo>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "5"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Supervisor Administrativo";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "527350"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/auxiliar-de-fiscalizador>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "6"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Auxiliar de Fiscalizador";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "535650"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/secretaria-de-gerencia>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "6"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Secretaria de Gerencia";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "535650"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/secretaria-de-despacho>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "7"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Secretaria de Despacho";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "550750"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/fiscalizador-asistente>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "8"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Fiscalizador Asistente";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "579150"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/fiscalizador-asociado>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "9"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Fiscalizador Asociado";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "1222052"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/fiscalizador>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "10"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Fiscalizador";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "1755289"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/asistente>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "11"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Asistente";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "2119189"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/asistente-tcnico>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "11"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Asistente Técnico";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "2119189"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/oficial-de-seguridad-de-la-inf>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "11"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Oficial de Seguridad de la Inf";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "2119189"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/jefe-de-unidad>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "12"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Jefe de Unidad";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "2483376"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/asesor>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "13"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Asesor";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "3302076"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/auditor-interno>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "13"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Auditor Interno";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "3302076"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/gerente-de-reaasociado>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "13"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Gerente de Área/Asociado";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "3302076"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/gerente-de-divisin>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "14"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Gerente de División";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "4360413"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/subcontralor-a-general>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "15"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Subcontralor (a) General";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "5423713"^^xsd:int .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/contralor-a-general>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/categoria>
+    "16"^^xsd:int;
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/clase>
+    "Contralor (a) General";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/salario_global>
+    "5740000"^^xsd:int .

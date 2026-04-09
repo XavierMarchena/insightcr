@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Contratación Pública",
+    "url": "https://www.cgr.go.cr/01-da-cgr-cp.html",
+    "file": "data/raw/cgr/cp/da-contratacion.csv",
+    "source": "cgr",
+    "source_url": "https://www.cgr.go.cr/01-da-cgr-menu.html",
+    "downloaded_at": "2026-04-02T02:46:00",
+    "format": "CSV"
+  },
+  {
+    "title": "Declaraciones Juradas de Bienes",
+    "url": "https://www.cgr.go.cr/01-da-cgr-djb.html",
+    "file": "data/raw/cgr/djb/da-declaraciones-juradas.csv",
+    "source": "cgr",
+    "source_url": "https://www.cgr.go.cr/01-da-cgr-menu.html",
+    "downloaded_at": "2026-04-02T02:46:00",
+    "format": "CSV"
+  },
+  {
+    "title": "Evaluación del Personal",
+    "url": "https://www.cgr.go.cr/01-da-cgr-ep.html",
+    "file": "data/raw/cgr/evaluacion-personal/da-modelo-gestion-desemp.csv",
+    "source": "cgr",
+    "source_url": "https://www.cgr.go.cr/01-da-cgr-menu.html",
+    "downloaded_at": "2026-04-02T02:46:00",
+    "format": "CSV"
+  },
+  {
+    "title": "Presupuestos Públicos",
+    "url": "https://www.cgr.go.cr/01-da-cgr-pp.html",
+    "file": "data/raw/cgr/presupuesto-cgr/da-presupuesto.csv",
+    "source": "cgr",
+    "source_url": "https://www.cgr.go.cr/01-da-cgr-menu.html",
+    "downloaded_at": "2026-04-02T02:46:00",
+    "format": "CSV"
+  },
+  {
+    "title": "Índice Salarial",
+    "url": "https://www.cgr.go.cr/01-da-cgr-is.html",
+    "file": "data/raw/cgr/salario/da-indice-salarial-64.csv",
+    "source": "cgr",
+    "source_url": "https://www.cgr.go.cr/01-da-cgr-menu.html",
+    "downloaded_at": "2026-04-02T02:46:00",
+    "format": "CSV"
+  },
+  {
+    "title": "Viajes al Exterior",
+    "url": "https://www.cgr.go.cr/01-da-cgr-ve.html",
+    "file": "data/raw/cgr/viajes-exterior/da-informe-viajes-exterior.csv",
+    "source": "cgr",
+    "source_url": "https://www.cgr.go.cr/01-da-cgr-menu.html",
+    "downloaded_at": "2026-04-02T02:46:00",
+    "format": "CSV"
+  }
+]

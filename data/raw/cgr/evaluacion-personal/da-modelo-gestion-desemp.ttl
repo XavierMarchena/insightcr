@@ -1,0 +1,164 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix pav:     <http://pav-ontology.github.io/pav/> .
+@prefix dqv:     <http://www.w3.org/ns/dqv#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+
+# Datos sobre el Informe de Evaluación del Personal - Modelo de Gestión del Desempeño
+<https://www.cgr.go.cr/01-da-cgr-ep.html/>
+  a dcat:Dataset;
+  dcterms:title "Informe de Evaluación del Personal - Modelo de Gestión del Desempeño";
+  dcterms:description "Datos sobre el Informe de Evaluación del Personal, se aplica a todos los funcionarios del nivel gerencial (excepto gerentes de división), técnico, profesional y administrativo.";
+  dcat:keyword "contraloría", "modelos de evaluación", "evaluación", "modelo de gestión del desempeño";
+  dcterms:issued "2024-11-26"^^xsd:date;
+  dcat:contactPoint <https://www.cgr.go.cr/01-contacto.html>;
+  dcterms:temporal :periodo;
+  dcterms:spatial <https://www.google.es/maps/place/Contralor%C3%ADa+General+de+la+Rep%C3%BAblica/@9.93213,-84.1038237,17z/data=!3m1!4b1!4m5!3m4!1s0x8fa0fcacceaf84a5:0x7cdee641f3bb0c4e!8m2!3d9.93213!4d-84.101635>;
+  dcterms:publisher <https://www.cgr.go.cr/>;
+  dcterms:accrualPeriodicity [ rdfs:label "Anual"];
+  dcat:theme :modelo-gestion-desempeño;
+  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es.html>;
+  dcterms:conformsTo "ISO 8601";
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/da-modelo-gestion-desemp.ttl>;
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/da-modelo-gestion-desemp.csv>;
+  dcterms:creator :cgr;
+  owl:versionInfo "1.0";
+  pav:version "1.0".
+  
+:periodo ex:start "2023-01-01"^^dcterms:W3CDTF ;
+         ex:end "2024-11-26"^^dcterms:W3CDTF ;
+
+# A mini SKOS concept scheme to cover the themes
+:modelo-evaluacion a skos:ConceptScheme ;
+  skos:prefLabel "Modelo de Evaluación".
+  
+:modelo-gestion-desempeño a skos:Concept
+  skos:inScheme :modelo-evaluacion;
+  skos:prefLabel "Modelo de Gestión de Desempeño".
+
+# Acerca de la CGR
+<https://www.cgr.go.cr/> a foaf:Organization, prov:Agent;
+  foaf:name "Contraloría General de la República de Costa Rica".
+
+:cgr a foaf:Person, prov:Agent;
+  foaf:givenName "Contraloría General de la República";
+  foaf:mbox "mailto:adm_web@cgr.go.cr";
+  prov:actedOnBehalfOf <https://www.cgr.go.cr/>.
+
+# Conjunto de datos - formato CSV
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/da-modelo-gestion-desemp.csv>
+  a dcat:Distribution;
+  dcterms:title "CSV conjunto de datos del Modelo de Gestión del Desempeño";
+  dcterms:description "CSV conjunto de datos de la evaluación del personal aplicando el Modelo de Gestión del Desempeño.";
+  dcterms:license <http://creativecommons.org/licenses/by-sa/3.0/>;
+  dcat:mediaType "text/csv";
+  dcat:downloadURL <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/da-modelo-gestion-desemp.csv>;
+  dqv:hasQualityMeasurement :measure1, :measure2.
+
+# Definition of Measures
+:measure1 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/da-modelo-gestion-desemp.csv>;
+  dqv:isMeasurementOf :downloadURLAvailabilityMetric;
+  dqv:value "true"^^xsd:boolean.
+
+:measure2 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/da-modelo-gestion-desemp.csv>;
+  dqv:isMeasurementOf :csvCompletenessMetric;
+  dqv:value "1"^^xsd:double.
+
+# Definition of dimensions and metrics
+:availability a dqv:Dimension;
+  skos:prefLabel "Disponibilidad"@es;
+  skos:definition "La disponibilidad de un conjunto de datos se refiere a cuáles datos (o porción de ellos) están disponibles para su uso dentro del conjunto."@es;
+  dqv:inCategory :accessibility.
+
+:completeness a dqv:Dimension;
+  skos:prefLabel "Completitudo"@es;
+  skos:definition "La completitud se refiere al grado en el cual toda la información requerida es presentada en un conjunto de datos en particular."@es;
+  dqv:inCategory :intrinsicDimensions.
+
+:downloadURLAvailabilityMetric a dqv:Metric;
+  skos:definition "Verifica si el enlace de descarga está disponible."@es;
+  dqv:inDimension :availability.
+
+:csvCompletenessMetric a dqv:Metric;
+  skos:definition "Relación entre el número de objetos representados en el archivo csv y el número de objetos que se esperan estén representados de acuerdo al alcance declarado en el conjunto de datos."@es;
+  dqv:inDimension :completeness.
+
+
+# RDF generado a partir de los datos
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/excelente>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DCP>
+    "98% (40)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DFOE>
+    "71% (262)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DGA>
+    "77% (139)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DJ>
+    "98% (43)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Despacho>
+    "93% (28)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Escala>
+    "Excelente" .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/muy-bueno>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DCP>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DFOE>
+    "27% (98)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DGA>
+    "20% (36)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DJ>
+    "2% (1)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Despacho>
+    "7% (2)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Escala>
+    "Muy bueno" .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/bueno>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DCP>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DFOE>
+    "1% (4)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DGA>
+    "1% (1)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DJ>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Despacho>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Escala>
+    "Bueno" .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/insuficiente>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DCP>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DFOE>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DGA>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DJ>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Despacho>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Escala>
+    "Insuficiente" .
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/pendiente>
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DCP>
+    "2% (1)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DFOE>
+    "1% (5)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DGA>
+    "2% (3)";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/DJ>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Despacho>
+    "0";
+  <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/evaluacion-personal/Escala>
+    "Pendiente" .

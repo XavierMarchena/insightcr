@@ -1,0 +1,173 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix pav:     <http://pav-ontology.github.io/pav/> .
+@prefix dqv:     <http://www.w3.org/ns/dqv#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix :        <http://data.mycity.example.com/ns#> .
+
+# Datos del proceso de Declaración Jurada de Bienes en la CGR
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/>
+  a dcat:Dataset;
+  dcterms:title "Cantidad de declaraciones juradas recibidas por tipo y por año en la Contraloría General de la República";
+  dcterms:description "Datos recopilados en la USI de la CGR sobre el proceso de Declaración Jurada de Bienes.";
+  dcat:keyword "contraloría", "declaraciones juradas", "recibidas", "inicial", "anual", "final";
+  dcterms:issued "2026-03-24"^^xsd:date;
+  dcat:contactPoint <https://www.cgr.go.cr/01-cgr-transp/contactenos.html>;
+  dcterms:temporal :periodo;
+  dcterms:spatial <https://www.google.es/maps/place/Contralor%C3%ADa+General+de+la+Rep%C3%BAblica/@9.93213,-84.1038237,17z/data=!3m1!4b1!4m5!3m4!1s0x8fa0fcacceaf84a5:0x7cdee641f3bb0c4e!8m2!3d9.93213!4d-84.101635>;
+  dcterms:publisher <https://www.cgr.go.cr/>;
+  dcterms:accrualPeriodicity [ rdfs:label "Mensual"];
+  dcat:theme :djb-inicial;
+  dcat:theme :djb-anual;
+  dcat:theme :djb-final;
+  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es.html>;
+  dcterms:conformsTo "ISO 8601";
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/da-declaraciones-juradas.ttl>;
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/da-declaraciones-juradas.csv>;
+  dcterms:creator :cgr;
+  owl:versionInfo "1.0";
+  pav:version "1.0".
+  
+:periodo ex:start "2026-01-01"^^dcterms:W3CDTF ;
+         ex:end "2026-03-24^^dcterms:W3CDTF ;
+
+# A mini SKOS concept scheme to cover the themes
+:djb a skos:ConceptScheme ;
+  skos:prefLabel "Declaración Jurada de Bienes".
+
+:djb-inicial a skos:Concept;
+  skos:broader :djb-anual, :djb-final;
+  skos:inScheme :djb;
+  skos:prefLabel "Declaración Inicial".
+  
+:djb-anual a skos:Concept
+  skos:broader :djb-inicial, :djb-final;
+  skos:inScheme :djb;
+  skos:prefLabel "Declaración Anual".
+  
+:djb-final a skos:Concept;
+  skos:broader :djb-inicial, :djb-anual;
+  skos:inScheme :djb;
+  skos:prefLabel "Declaración Final".
+
+# Acerca de la CGR
+<https://www.cgr.go.cr/> a foaf:Organization, prov:Agent;
+  foaf:name "Contraloría General de la República de Costa Rica".
+
+:cgr a foaf:Person, prov:Agent;
+  foaf:givenName "Contraloría General de la República";
+  foaf:mbox "mailto:adm_web@cgr.go.cr";
+  prov:actedOnBehalfOf <https://www.cgr.go.cr/>.
+
+# Conjunto de datos - formato CSV
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/da-declaraciones-juradas.csv>
+  a dcat:Distribution;
+  dcterms:title "CSV conjunto de datos de la cantidad de declaraciones juradas recibidas por tipo y por año al 2026-03-24";
+  dcterms:description "CSV conjunto de datos de la cantidad de declaraciones juradas recibidas por tipo y por año en la Contraloría General de la República, por un período de cinco años.";
+  dcterms:license <http://creativecommons.org/licenses/by-sa/3.0/>;
+  dcat:mediaType "text/csv";
+  dcat:downloadURL <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/da-declaraciones-juradas.csv>;
+  dqv:hasQualityMeasurement :measure1, :measure2.
+
+# Definition of Measures
+:measure1 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/da-declaraciones-juradas.csv>;
+  dqv:isMeasurementOf :downloadURLAvailabilityMetric;
+  dqv:value "true"^^xsd:boolean.
+
+:measure2 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/da-declaraciones-juradas.csv>;
+  dqv:isMeasurementOf :csvCompletenessMetric;
+  dqv:value "1"^^xsd:double.
+
+# Definition of dimensions and metrics
+:availability a dqv:Dimension;
+  skos:prefLabel "Disponibilidad"@es;
+  skos:definition "La disponibilidad de un conjunto de datos se refiere a cuáles datos (o porción de ellos) están disponibles para su uso dentro del conjunto."@es;
+  dqv:inCategory :accessibility.
+
+:completeness a dqv:Dimension;
+  skos:prefLabel "Completitudo"@es;
+  skos:definition "La completitud se refiere al grado en el cual toda la información requerida es presentada en un conjunto de datos en particular."@es;
+  dqv:inCategory :intrinsicDimensions.
+
+:downloadURLAvailabilityMetric a dqv:Metric;
+  skos:definition "Verifica si el enlace de descarga está disponible."@es;
+  dqv:inDimension :availability.
+
+:csvCompletenessMetric a dqv:Metric;
+  skos:definition "Relación entre el número de objetos representados en el archivo csv y el número de objetos que se esperan estén representados de acuerdo al alcance declarado en el conjunto de datos."@es;
+  dqv:inDimension :completeness.
+
+# RDF generado a partir de los datos
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2011> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "14543"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2309"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "10787"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1447"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2012> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "17703"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "4576"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "12087"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1040"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2013> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "20907"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "3994"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "15224"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1689"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2014> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "21981"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2420"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "17141"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "2420"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2015> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "21650"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2140"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "17854"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1656"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2016> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "23519"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "3734"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "17422"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "2363"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2017> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "23428"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2145"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "19380"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1903"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2018> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "24314"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2361"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "19651"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "2302"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2019> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "23978"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2287"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "19809"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1882"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2020> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "24599"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "3150"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "19418"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "2031"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2021> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "24877"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2060"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "20995"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1822"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2022> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "24925"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2386"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "20785"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1754"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2023> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "25695"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "2204"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "21449"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "2042"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2024> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "28116"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "3801"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "21589"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "2726"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2025> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "30871"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "3438"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "25582"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "1851"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2026> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/total> "692"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/inicial> "376"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/anual> "54"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/final> "262"^^xsd:int .

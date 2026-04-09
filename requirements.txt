@@ -1,0 +1,22 @@
+# InsightCR - Requirements
+# Plataforma de Análisis de Datos Abiertos para el INEC Costa Rica
+
+# Core
+pandas>=2.0.0
+numpy>=1.24.0
+python-dateutil>=2.8.0
+
+# Database
+sqlite3 (built-in)
+
+# Visualization
+plotly>=5.18.0
+altair>=5.0.0
+streamlit>=1.28.0
+
+# NLP / AI
+openai>=1.0.0
+langchain>=0.1.0
+
+# Utilities
+chardet>=5.0.0

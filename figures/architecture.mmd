@@ -1,0 +1,136 @@
+# InsightCR - Architecture Diagram
+
+```mermaid
+flowchart TB
+    subgraph Sources["Fuentes de Datos"]
+        CSV[("CSV Datos\nAbiertos INEC")]
+        API[("APIs\n Externas")]
+    end
+    
+    subgraph ETL["Capa ETL"]
+        E[Extracción]
+        T[Transformación]
+        L[Carga]
+    end
+    
+    subgraph DW["Data Warehouse\nEsquema de Estrella"]
+        subgraph Facts["Tabla de Hechos"]
+            FC[fact_compras]
+        end
+        
+        subgraph Dims["Tablas de Dimensiones"]
+            DT[dim_tiempo]
+            DP[dim_procedimiento]
+            DProd[dim_producto]
+            DPr[dim_proveedor]
+            DE[dim_encargado]
+        end
+    end
+    
+    subgraph App["Capa de Aplicación"]
+        Dashboard[("Dashboard\nStreamlit")]
+        NLQ[("Consulta NL\nOpenAI/LLM")]
+    end
+    
+    CSV --> E
+    API --> E
+    E --> T
+    T --> L
+    L --> DW
+    
+    FC --- DT
+    FC --- DP
+    FC --- DProd
+    FC --- DPr
+    FC --- DE
+    
+    DW --> Dashboard
+    DW --> NLQ
+    
+    style FC fill:#f9f,stroke:#333,stroke-width:2px
+    style DT fill:#bbf,stroke:#333,stroke-width:1px
+    style DP fill:#bbf,stroke:#333,stroke-width:1px
+    style DProd fill:#bbf,stroke:#333,stroke-width:1px
+    style DPr fill:#bbf,stroke:#333,stroke-width:1px
+    style DE fill:#bbf,stroke:#333,stroke-width:1px
+```
+
+## Star Schema Diagram
+
+```mermaid
+erDiagram
+    FACT_COMpras {
+        int hecho_id PK
+        int tiempo_id FK
+        int procedimiento_id FK
+        int producto_id FK
+        int proveedor_id FK
+        int encargado_id FK
+        float monto_adjudicado
+        string numero_contrato
+        bool completado
+    }
+    
+    DIM_TIEMPO {
+        int tiempo_id PK
+        int año
+        int mes
+        int trimestre
+        string período
+    }
+    
+    DIM_PROCEDIMIENTO {
+        int procedimiento_id PK
+        string numero_procedimiento
+        string tipo_procedimiento
+        string objeto_contractual
+    }
+    
+    DIM_PRODUCTO {
+        int producto_id PK
+        float codigo_bien_servicio
+        string categoria_producto
+        int linea
+    }
+    
+    DIM_PROVEEDOR {
+        int proveedor_id PK
+        string nombre_proveedor
+        string tipo_entidad
+    }
+    
+    DIM_ENCARGADO {
+        int encargado_id PK
+        string nombre_encargado
+    }
+    
+    FACT_COMpras }|--|| DIM_TIEMPO : "tiempo_id"
+    FACT_COMpras }|--|| DIM_PROCEDIMIENTO : "procedimiento_id"
+    FACT_COMpras }|--|| DIM_PRODUCTO : "producto_id"
+    FACT_COMpras }|--|| DIM_PROVEEDOR : "proveedor_id"
+    FACT_COMpras }|--|| DIM_ENCARGADO : "encargado_id"
+```
+
+## System Flow
+
+```mermaid
+sequenceDiagram
+    participant User as Usuario
+    participant UI as Interfaz Streamlit
+    participant ETL as Pipeline ETL
+    participant DW as Data Warehouse
+    participant AI as Módulo NLP
+    
+    User->>UI: Accede al Dashboard
+    UI->>DW: Consulta datos
+    DW-->>UI: Retorna métricas
+    UI->>User: Muestra visualizaciones
+    
+    User->>UI: Pregunta en NL
+    UI->>AI: Envía consulta
+    AI->>AI: Genera SQL
+    AI->>DW: Ejecuta SQL
+    DW-->>AI: Resultados
+    AI-->>UI: Respuesta + visualización
+    UI->>User: Muestra resultado
+```

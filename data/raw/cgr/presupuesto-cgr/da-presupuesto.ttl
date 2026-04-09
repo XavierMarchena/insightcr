@@ -1,0 +1,1028 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix pav:     <http://pav-ontology.github.io/pav/> .
+@prefix dqv:     <http://www.w3.org/ns/dqv#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+
+# Descripción del presupuesto aprobado y ejecutado de la CGR al 24 de marzo de 2026
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/>
+  a dcat:Dataset;
+  dcterms:title "Presupuesto asignado y Presupuesto ejecutado de la Contraloría General de la República";
+  dcterms:description "Presupuesto asignado y ejecutado de la CGR al 24 de marzo de 2026";
+  dcat:keyword "presupuesto", "ejecución presupuesto";
+  dcterms:issued "2026-03-24"^^xsd:date;
+  dcat:contactPoint <https://www.cgr.go.cr/01-cgr-transp/contactenos.html>;
+  dcterms:temporal :periodo;
+  dcterms:spatial <https://www.google.es/maps/place/Contralor%C3%ADa+General+de+la+Rep%C3%BAblica/@9.93213,-84.1038237,17z/data=!3m1!4b1!4m5!3m4!1s0x8fa0fcacceaf84a5:0x7cdee641f3bb0c4e!8m2!3d9.93213!4d-84.101635>;
+  dcterms:publisher <https://www.cgr.go.cr/>;
+  dcterms:accrualPeriodicity [ rdfs:label "Mensual"];
+  dcat:theme :presupuesto;
+  dcat:theme :presupuesto-asignado;
+  dcat:theme :presupuesto-ejecutado;
+  dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es.html>;
+  dcterms:conformsTo "ISO 8601";
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/da-presupuesto.ttl>;
+  dcat:distribution <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/da-presupuesto.csv>;
+  dcterms:creator :cgr;
+  owl:versionInfo "1.0";
+  pav:version "1.0".
+  
+:periodo ex:start "2026-01-01"^^dcterms:W3CDTF ;
+         ex:end "2026-03-24"^^dcterms:W3CDTF ;
+
+# Esquema SKOS
+:presupuestos a skos:ConceptScheme ;
+  skos:prefLabel "Presupuestos".
+  
+:presupuesto a skos:Concept;
+  skos:inScheme :presupuestos;
+  skos:prefLabel "Presupuesto".
+  
+:presupuesto-asignado a skos:Concept
+  skos:broader :presupuesto-ejecutado;
+  skos:inScheme :presupuestos;
+  skos:prefLabel "Presupuesto asignado".
+  
+:presupuesto-ejecutado a skos:Concept;
+  skos:broader :presupuesto-asignado;
+  skos:inScheme :presupuestos;
+  skos:prefLabel "Presupuesto ejecutado".
+
+# Datos acerca de la CGR
+<https://www.cgr.go.cr/> a foaf:Organization, prov:Agent;
+  foaf:name "Contraloría General de la República de Costa Rica".
+
+:cgr a foaf:Person, prov:Agent;
+  foaf:givenName "Contraloría General de la República";
+  foaf:mbox "mailto:adm_web@cgr.go.cr";
+  prov:actedOnBehalfOf <https://www.cgr.go.cr/>.
+
+# Informacion acerca del conjunto de datos en CSV
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/da-presupuesto.csv>
+  a dcat:Distribution;
+  dcterms:title "CSV conjunto de datos de la composición del Presupuesto asignado y Presupuesto ejecutado al 2026-03-24";
+  dcterms:description "CSV conjunto de datos de la composición del Presupuesto asignado y Presupuesto ejecutado de la Contraloría General de la República.";
+  dcterms:license <http://creativecommons.org/licenses/by-sa/3.0/>;
+  dcat:mediaType "text/csv";
+  dcat:downloadURL <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/da-presupuesto.csv>;
+  dqv:hasQualityMeasurement :measure1, :measure2.
+
+# Definicion de parametros de medicion
+:measure1 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/da-presupuesto.csv>;
+  dqv:isMeasurementOf :downloadURLAvailabilityMetric;
+  dqv:value "true".
+
+:measure2 a dqv:QualityMeasurement;
+  dqv:computedOn <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/da-presupuesto.csv>;
+  dqv:isMeasurementOf :csvCompletenessMetric;
+  dqv:value "1".
+
+# Definicion de dimensiones y metricas
+:availability a dqv:Dimension;
+  skos:prefLabel "Disponibilidad"@es;
+  skos:definition "La disponibilidad de un conjunto de datos se refiere a cuáles datos (o porción de ellos) están disponibles para su uso dentro del conjunto."@es;
+  dqv:inCategory :accessibility.
+
+:completeness a dqv:Dimension;
+  skos:prefLabel "Completitudo"@es;
+  skos:definition "La completitud se refiere al grado en el cual toda la información requerida es presentada en un conjunto de datos en particular."@es;
+  dqv:inCategory :intrinsicDimensions.
+
+:downloadURLAvailabilityMetric a dqv:Metric;
+  skos:definition "Verifica si el enlace de descarga está disponible."@es;
+  dqv:inDimension :availability.
+
+:csvCompletenessMetric a dqv:Metric;
+  skos:definition "Relación entre el número de objetos representados en el archivo csv y el número de objetos que se esperan están representados de acuerdo al alcance declarado en el conjunto de datos."@es;
+  dqv:inDimension :completeness.
+
+
+# RDF generado a partir de los datos
+
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/102> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRALORÍA GENERAL DE LA REPÚBLICA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "21.105.400.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "211.765.448,26"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "102" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/0> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "REMUNERACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "18.524.128.546,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "210.379.347,05"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "REMUNERACIONES BÁSICAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "9.942.153.546,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00101> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SUELDOS PARA CARGOS FIJOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "9.912.153.546,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.01.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00102> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "JORNALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.01.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00103> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS ESPECIALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.01.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00104> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SUELDOS A BASE DE COMISIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.01.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00105> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SUPLENCIAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "30.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.01.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/002> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "REMUNERACIONES EVENTUALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "17.500.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00201> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TIEMPO EXTRAORDINARIO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "17.500.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.02.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00202> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "RECARGO DE FUNCIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.02.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00203> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "DISPONIBILIDAD LABORAL"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.02.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00204> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "COMPENSACIÓN DE VACACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.02.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00205> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "DIETAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.02.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/003> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "5.227.197.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "INCENTIVOS SALARIALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "1.525.287,05"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00301> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "RETRIBUCIÓN POR AÑOS SERVIDOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.223.643.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.03.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00302> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "RESTRICCIÓN EJERCICIO LIBERAL PROF."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.013.732.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.03.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00303> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "DECIMOTERCER MES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.169.996.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.03.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00304> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SALARIO ESCOLAR"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.067.767.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "1.525.287,05"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.03.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00399> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS INCENTIVOS SALARIALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "752.059.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.03.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/004> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIBUCIONES PATRONALES AL DESARROLLO Y SEGURIDAD SOCIAL"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.366.646.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "103.748.157,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00401> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.04.01";
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB. PAT. SEGURO SALUD CCSS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.296.560.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "98.427.792,00"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00402> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIBUCIÓN PATRONAL AL INSTITUTO MIXTO DE AYUDA SOCIAL"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.04.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00403> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIBUCIÓN PATRONAL AL INSTITUTO NACIONAL DE APRENDIZAJE"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.04.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00404> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIBUCIÓN PATRONAL AL FODESAF"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.04.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00405> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB. PAT. BCO. POPULAR Y DES. COM."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "70.086.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "5.320.365,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.04.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/005> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIBUCIONES PATRONALES DE FDOS. PENS. Y OTROS FDOS. CAPITAL."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.970.632.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "105.105.903,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00501> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB. PAT. SEGURO PENS. CCSS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "778.709.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "57.221.933,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00502> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "APORTE PAT. RÉG. OBLIG. PENS. COMPL."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "420.507.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "31.922.725,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00503> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "APORTE PAT. FDO. CAPITALIZAC. LAB."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "210.254.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "15.961.245,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00504> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIBUCIÓN PATRONAL A OTROS FONDOS ADM. POR ENTES PÚBLICOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00505200> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB.PAT. FDOS. ADM. P/ENTES PRIV."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "542.255.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05.05.200" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00505202> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB.PAT. FDOS. ADM. P/ENTES PRIV."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05.05.202" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/00505203> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB.PAT. FDOS. ADM. P/ENTES PRIV."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "18.907.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.05.05.203" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/099> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "REMUNERACIONES DIVERSAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/09901> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "GASTOS DE REPRESENTACIÓN PERSONAL"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.99.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/09999> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS REMUNERACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "0.99.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/1> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.264.455.154,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "183.528,96"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/101> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALQUILERES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.381.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10101> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALQUILER EDIFICIOS, LOCALES Y TERRENOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "25.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.01.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10102> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALQUILER MAQUINARIA, EQUIPO Y MOB."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.01.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10103> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALQUILER DE EQUIPO DE CÓMPUTO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.01.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10104> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALQUILER Y DERECHOS P/TELECOMUNIC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "356.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.01.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10199> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS ALQUILERES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.01.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/102> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS BÁSICOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "146.698.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10201> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIO DE AGUA Y ALCANTARILLADO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "34.734.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.02.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10202> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIO DE ENERGÍA ELÉCTRICA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "60.346.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.02.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10203> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIO DE CORREO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "25.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.02.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10204> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIO DE TELECOMUNICACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "45.963.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.02.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10299> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS SERVICIOS BÁSICOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "5.630.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.02.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/103> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS COMERCIALES Y FINANC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "410.708.704,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10301> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "INFORMACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "2.500.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10302> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PUBLICIDAD Y PROPAGANDA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10303> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "IMPRESIÓN, ENCUADERNACIÓN Y OTROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "50.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10304> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSPORTE DE BIENES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "141.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10305> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS ADUANEROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "100.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10306> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "COMIS. Y GTOS. SERV. FINANC. Y COMERC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "12.131.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10307> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS DE TECNOLOGÍAS DE INFORMACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "395.786.704,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.03.07" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/104> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS DE GESTIÓN Y APOYO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "242.174.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10401> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04.01";
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "64.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS EN CIENCIAS DE LA SALUD"@es .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10402> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS JURÍDICOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10403> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS DE INGENIERÍA Y ARQUITECTURA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "786.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10404> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS EN CIENCIAS ECONÓMICAS Y SOCIALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "13.904.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10405> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS INFORMÁTICOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10406> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS GENERALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "144.757.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10499> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS SERVICIOS DE GESTIÓN Y APOYO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "18.727.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.04.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/105> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "GASTOS DE VIAJE Y DE TRANSPORTE"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "16.700.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10501> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSPORTE DENTRO DEL PAÍS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.05.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10502> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "VIÁTICOS DENTRO DEL PAÍS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "15.700.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.05.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10503> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSPORTE EN EL EXTERIOR"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.05.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10504> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "VIÁTICOS EN EL EXTERIOR"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.05.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/106> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SEGUROS, REASEGUROS Y OTRAS OBLIG."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "69.245.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10601> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SEGUROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "69.245.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.06.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10602> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "REASEGUROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.06.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10603> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OBLIGACIONES POR CONTRATOS DE SEGUROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.06.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/107> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CAPACITACIÓN Y PROTOCOLO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "93.992.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.07" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10701> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ACTIVIDADES DE CAPACITACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "93.992.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.07.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10702> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ACTIVIDADES PROTOCOLARIAS Y SOC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.07.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10703> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "GASTOS DE REPRESENTACIÓN INSTITUC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.07.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/108> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANTENIMIENTO Y REPARACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "282.951.450,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "183.528,96"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10801> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. DE EDIFICIOS, LOCALES Y TERRENOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "93.870.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10802> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. DE VÍAS DE COMUNICACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10803> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. DE INSTALACIONES Y OTRAS OBRAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "2.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10804> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. Y REP. DE MAQUINARIA Y EQUIPO DE PRODUCCIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "7.470.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10805> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. Y REP. DE EQUIPO DE TRANSPORTE"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "7.350.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10806> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. Y REP. DE EQUIPO DE COMUNICACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "22.360.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10807> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. Y REP. DE EQUIPO Y MOBILIARIO DE OFICINA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "11.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.07" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10808> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. Y REP. DE EQUIPO DE CÓMPUTO Y SISTEMAS DE INFORMACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "104.166.450,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "183.528,96"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.08" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10899> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MANT. Y REP. DE OTROS EQUIPOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "34.735.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.08.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/109> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "IMPUESTOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.09" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10901> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "IMPUESTOS SOBRE INGRESOS Y UTILIDADES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.09.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10902> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "IMPUESTOS SOBRE LA PROPIEDAD DE BIENES INMUEBLES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.09.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10903> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "IMPUESTOS DE PATENTES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.09.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/10999> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS IMPUESTOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.09.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/199> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS DIVERSOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "605.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/19901> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SERVICIOS DE REGULACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.99.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/19902> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "INTERESES MORATORIOS Y MULTAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.99.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/19903> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "GASTOS DE OFICINAS EN EL EXTERIOR"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.99.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/19904> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "GASTOS DE MISIONES ESPECIALES EN EL EXTERIOR"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.99.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/19905> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "DEDUCIBLES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "300.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.99.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/19999> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS SERVICIOS NO ESPECIFICADOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "305.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "1.99.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/2> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MATERIALES Y SUMINISTROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "68.576.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/201> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRODUCTOS QUÍMICOS Y CONEXOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "15.647.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/2010101> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "GASOLINA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "5.500.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01.01.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/2010102> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "DIESEL"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "5.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01.01.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/2010103> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS COMBUSTIBLES, GRASAS Y LUBRIC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "57.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01.01.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20102> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRODUCTOS FARMACÉUT. Y MEDICINALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20103> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRODUCTOS VETERINARIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20104> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TINTAS, PINTURAS Y DILUYENTES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "4.340.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20199> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS PRODUCTOS QUÍMICOS Y CONEXOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "750.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.01.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/202> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALIMENTOS Y PROD. AGROPECUARIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20201> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRODUCTOS PECUARIOS Y OTRAS ESPECIES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.02.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20202> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.02.02";
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRODUCTOS AGROFORESTALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20203> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALIMENTOS Y BEBIDAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.02.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20204> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ALIMENTOS PARA ANIMALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.02.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/203> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "31.638.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAT. Y PROD. USO CONST. Y MANTEN."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20301> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03.01";
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAT. Y PRODUCTOS METÁLICOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "7.379.000,00"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20302> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAT. Y PRODUCTOS MINERALES Y ASFÁLT."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "7.525.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20303> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MADERA Y SUS DERIVADOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20304> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAT. Y PROD. ELÉCT., TELEF. Y CÓMPUTO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "10.409.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20305> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.620.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03.05";
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAT. Y PRODUCTOS DE VIDRIO"@es .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20306> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAT. Y PRODUCTOS DE PLÁSTICO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.958.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20399> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS MAT. Y PRODUCTOS USO CONST."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.747.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.03.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/204> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "HERRAMIENTAS, REPUEST. Y ACCES."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "2.846.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20401> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "HERRAMIENTAS E INSTRUMENTOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.801.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.04.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20402> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "REPUESTOS Y ACCESORIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.045.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.04.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/205> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BIENES PARA LA PRODUCCIÓN Y COMERCIALIZACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20501> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MATERIA PRIMA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.05.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20502> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRODUCTOS TERMINADOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.05.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20503> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ENERGÍA ELÉCTRICA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.05.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/20599> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS BIENES PARA LA PRODUCCIÓN Y COMERCIALIZACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.05.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/299> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ÚTILES, MAT. Y SUMINIST. DIVERSOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "18.445.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/29901> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ÚTILES Y MAT. DE OFICINA Y CÓMPUTO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "297.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/29902> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ÚTILES Y MAT. MÉDICO, HOSP. Y DE INV."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "65.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/2990301> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRODUCTOS DE PAPEL Y CARTÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "120.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.03.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/2990302> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "IMPRESOS Y OTROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "343.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.03.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/29904> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TEXTILES Y VESTUARIO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "10.681.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/29905> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ÚTILES Y MATERIALES DE LIMPIEZA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "4.337.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/29906> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ÚTILES Y MAT. DE RESGUARDO Y SEGUR."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "2.231.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/29907> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "ÚTILES Y MAT. DE COCINA Y COMEDOR"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.07" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/29999> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS ÚTILES, MAT. Y SUMINISTROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "371.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "2.99.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/5> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BIENES DURADEROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "827.337.910,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/501> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "629.473.530,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAQUINARIA, EQUIPO Y MOBILIARIO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50101001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAQUINARIA Y EQUIPO PARA LA PRODUC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.01.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50101280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAQUINARIA Y EQUIPO PARA LA PRODUC."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "25.800.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.01.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50102001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO DE TRANSPORTE"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.02.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50102280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO DE TRANSPORTE"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.02.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50103001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO DE COMUNICACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.03.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50103280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO DE COMUNICACIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "2.200.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.03.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50104001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO Y MOBILIARIO DE OFICINA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.04.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50104280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO Y MOBILIARIO DE OFICINA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "42.149.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.04.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50105001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO Y PROGRAMAS DE CÓMPUTO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.05.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50105280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO Y PROGRAMAS DE CÓMPUTO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "531.158.530,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.05.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50106001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO SANITARIO, DE LABORAT. E INVEST."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.06.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50106280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.06.280";
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO SANITARIO, DE LABORAT. E INVEST."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "400.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50107001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO Y MOB. EDUC., DEP. Y RECREAT"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.07.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50107280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPO Y MOB. EDUC., DEP. Y RECREAT"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "336.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.07.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/5019901001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAQUINARIA ESTAC. Y EQ. P/TALLERES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.99.01.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/5019901280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "MAQUINARIA ESTAC. Y EQ. P/TALLERES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.99.01.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/5019902001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPOS VARIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.99.02.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/5019902280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EQUIPOS VARIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "27.430.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.01.99.02.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/502> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONSTRUCCIONES, ADIC. Y MEJORAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "5.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50201001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EDIFICIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.01.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50201280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EDIFICIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.01.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50202001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "VÍAS DE COMUNICACIÓN TERRESTRE"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.02.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50203> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "VÍAS FÉRREAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50204> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OBRAS MARÍTIMAS Y FLUVIALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50205> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.05";
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "AEROPUERTOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50206> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OBRAS URBANÍSTICAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50207> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "INSTALACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.07" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50299001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS CONSTRUCCIONES, ADIC. Y MEJORAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.99.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50299280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS CONSTRUCCIONES, ADIC. Y MEJORAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "5.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.02.99.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/503> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BIENES PREEXISTENTES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50301> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TERRENOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.03.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50302> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "EDIFICIOS PREEXISTENTES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.03.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/50399> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS OBRAS PREEXISTENTES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.03.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/599> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BIENES DURADEROS DIVERSOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "192.864.380,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/59901> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SEMOVIENTES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.99.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/59902001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PIEZAS Y OBRAS DE COLECCIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.99.02.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/59902280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PIEZAS Y OBRAS DE COLECCIÓN"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.99.02.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/59903001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BIENES INTANGIBLES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.99.03.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/59903280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BIENES INTANGIBLES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "192.864.380,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.99.03.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/59999> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTROS BIENES DURADEROS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "5.99.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/6> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "420.902.390,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "1.202.572,25"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/601> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSF. CTES. AL SECTOR PÚBLICO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "279.263.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60101> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES AL GOBIERNO CENTRAL"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60102> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A ÓRGANOS DESCONCENTRADOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60103200> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB. EST. SEGURO PENSIONES CCSS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "244.220.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.03.200" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60103202> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CONTRIB. EST. SEGURO DE SALUD CCSS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "35.043.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.03.202" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60104> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A GOBIERNOS LOCALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60105> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A EMPRESAS PÚBLICAS NO FINANCIERAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60106> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A INSTITUCIONES PÚBLICAS FINANCIERAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60107> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "DIVIDENDOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.07" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60108> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "FONDOS EN FIDEICOMISO PARA GASTO CORRIENTE"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.08" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60109> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "IMPUESTOS POR TRANSFERIR"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.01.09" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/602> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSF. CTES. A PERSONAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.108.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60201> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BECAS A FUNCIONARIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.02.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60202> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "BECAS A TERCERAS PERSONAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.02.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60203> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "AYUDAS A FUNCIONARIOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.02.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60299> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS TRANSF. A PERSONAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "1.108.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.02.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/603> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRESTACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "128.752.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "1.202.572,25"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60301> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PRESTACIONES LEGALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "98.000.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "1.202.572,25"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.03.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60302> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PENSIONES Y JUBILACIONES CONTRIBUTIVAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.03.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60303> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "PENSIONES NO CONTRIBUTIVAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.03.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60304> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "DECIMOTERCER MES DE PENSIONES Y JUBILACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.03.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60305> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CUOTA PATRONAL DE PENSIONES Y JUBIL., CONTRIB. Y NO CONTRIB."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.03.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60399> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS PRESTACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "30.752.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.03.99" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/604> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A ENTIDADES PRIVADAS SIN FINES DE LUCRO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60401> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A ASOCIACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.04.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60402> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A FUNDACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.04.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60403> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A COOPERATIVAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.04.03" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60404> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A OTRAS ENTIDADES PRIVADAS SIN FINES DE LUCRO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.04.04" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/605> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A EMPRESAS PRIVADAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.05" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60501> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS CORRIENTES A EMPRESAS PRIVADAS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.05.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/606> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS TRANSF. CTES. SECTOR PRIV."@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "6.850.390,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.06" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60601> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "INDEMNIZACIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "6.850.390,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.06.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60602> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "REINTEGROS O DEVOLUCIONES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.06.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/607> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSF. CTES. AL SECTOR EXTERNO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "4.929.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.07" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60701210> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "4.452.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CUOTA ANUAL OLACEFS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.07.01.210" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60701215> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CUOTA ANUAL INTOSAI"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "477.000,00"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.07.01.215" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60701220> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CUOTA ANUAL OCCEFS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.07.01.220" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/60702> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "OTRAS TRANSFERENCIAS CORRIENTES AL SECTOR EXTERNO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "6.07.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/7> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS DE CAPITAL"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "7" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/701> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANS. CTAL AL SECTOR PÚBLICO"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "7.01" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/70102200001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS DE CAPITAL A ÓRGANOS DESCONCENTRADOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "7.01.02.200.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/70102200280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "TRANSFERENCIAS DE CAPITAL A ÓRGANOS DESCONCENTRADOS"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "7.01.02.200.280" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/9> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "CUENTAS ESPECIALES"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "9" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/902> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SUMAS SIN ASIGNACIÓN PRESUPUESTARIA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "9.02" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/90201001> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SUMAS LIBRES SIN ASIGNACIÓN PRESUPUESTARIA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "9.02.01.001" .
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/90201280> <https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/detalle> "SUMAS LIBRES SIN ASIGNACIÓN PRESUPUESTARIA"@es;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_asignado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/presupuesto_ejecutado> "0"^^xsd:int;
+<https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/presupuesto-cgr/codigo> "9.02.01.280" .

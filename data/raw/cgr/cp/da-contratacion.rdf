@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns:pav="http://pav-ontology.github.io/pav/"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	xmlns:dqv="http://www.w3.org/ns/dqv#"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:dcat="http://www.w3.org/ns/dcat#"
+	xmlns:prov="http://www.w3.org/ns/prov#"
+	xmlns:foaf="http://xmlns.com/foaf/0.1/">
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000001-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000001-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">SERVICIO DE MANTENIMIENTO PREVENTIVO Y CORRECTIVO</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">13516067</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">13516067</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">08-02-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">20-02-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000003-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000003-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">MAESTRIA EN INTELIGENCIA ARTIFICIAL Y LEGALTECH</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">4408000</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">4408000</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">16-02-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">25-02-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000006-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000006-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">GOBERNANZA DE DATOS EN LAS INSTITUCIONES PUBLICAS</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1220940</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1220940</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">05-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">11-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000004-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000004-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CURSO CISSP (CERTIFIED INFORMATION SYSTEMS SECURI</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1160964</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1160964</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">20-02-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">02-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000009-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000009-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROGRAMA DE ACTUALIZACION PROFESIONAL EN DERECHO A</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">540000</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">540000</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">06-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">09-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000005-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000005-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">GOOGLE CLOUD ESSENTIALS</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">535733</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">535733</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">02-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">05-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000007-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000007-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">TALLER DE CERTIFICACION ISO 31000 GESTION DE RIES</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">340606</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">340606</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">05-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">12-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000011-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000011-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">INSCRIPCION AL PROGRAMA DE ACTUALIZACION PROFESIONA</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">270000</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">270000</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">12-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">19-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000002-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000002-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">REPARACION DE PORTATIL DELL 200091</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">255507</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">255507</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">06-02-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">19-02-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000008-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000008-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">INSCRIPCION AL PROGRAMA DE ACTUALIZACION PROFESION</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">216000</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">216000</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">05-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">17-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000010-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000010-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CAPACITACION: DESARROLLO SEGURO DE SOFTWARE</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">09-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">-</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026px-000012-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026PX-000012-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">INTELIGENCIA APLICADA A RIESGOS DE CREDITO</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">12-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">-</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">PROCEDIMIENTOS DE EXCEPCION - LGCP</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ld-000002-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LD-000002-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">SERVICIO DE CONEXION A INTERNET POR ENLACE DE MICR</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">787310</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">787310</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">06-01-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">28-01-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION REDUCIDA</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ld-000004-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LD-000004-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">ADQUISICION DE CAMILLA GINECOLOGICA</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">375000</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">375000</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">06-02-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">02-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION REDUCIDA</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ld-000001-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LD-000001-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE LOS EQUIP</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">06-01-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">29-01-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION REDUCIDA</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ld-000003-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LD-000003-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">SUSCRIPCION DEL SOPORTE ORACLE LINUX PREMIER PLUS,</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">16-01-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">06-02-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION REDUCIDA</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ld-000005-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LD-000005-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CAPACITACION PARA OFICIALES DE SEGURIDAD, SEGUN DE</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">06-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">-</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION REDUCIDA</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ld-000006-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LD-000006-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">SERVICIO DE REPARACION E IMPERMEABILIZACION DE LOS</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">09-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">-</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION REDUCIDA</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ld-000007-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LD-000007-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">ADQUISICION DE DESTRUCTORA DE PAPEL</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">17-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">-</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION REDUCIDA</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026le-000001-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LE-000001-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">SERVICIOS DE LAS PLATAFORMAS DE NUBE AMAZON WEB SE</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">28-01-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">20-02-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION MENOR</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026le-000002-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LE-000002-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRATACION DE UNA EMPRESA QUE BRINDE EL SERVICIO</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">17-03-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">-</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION MENOR</tipo_procedimiento>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/2026ly-000001-0005400001">
+	<institucion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">CONTRALORiA GENERAL DE LA REPUBLICA DE COSTA RICA</institucion>
+	<numero_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">2026LY-000001-0005400001</numero_procedimiento>
+	<objeto_contractual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">SUSTITUCION DE EQUIPOS DE LA RED ALAMBRICA INSTITU</objeto_contractual>
+	<monto_adjudicado_2026 xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_2026>
+	<monto_adjudicado_corte xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</monto_adjudicado_corte>
+	<fecha_apertura_concurso xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">19-01-2026</fecha_apertura_concurso>
+	<fecha_adjudicacion_reciente xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#date">10-03-2026</fecha_adjudicacion_reciente>
+	<fecha_actualizacion xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">21/03/2026 12:11AM</fecha_actualizacion>
+	<año xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2026</año>
+	<detalle xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">https://cgrweb.cgr.go.cr/apex/f?p=307:131::::131:P131_APEX</detalle>
+	<tipo_procedimiento xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/cp/">LICITACION MAYOR</tipo_procedimiento>
+</rdf:Description>
+
+</rdf:RDF>

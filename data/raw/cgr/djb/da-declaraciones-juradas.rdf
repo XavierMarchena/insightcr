@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns:pav="http://pav-ontology.github.io/pav/"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	xmlns:dqv="http://www.w3.org/ns/dqv#"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:dcat="http://www.w3.org/ns/dcat#"
+	xmlns:prov="http://www.w3.org/ns/prov#"
+	xmlns:foaf="http://xmlns.com/foaf/0.1/">
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2011">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">14543</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2309</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">10787</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1447</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2012">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">17703</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">4576</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">12087</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1040</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2013">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">20907</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3994</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">15224</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1689</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2014">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">21981</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2420</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">17141</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2420</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2015">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">21650</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2140</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">17854</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1656</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2016">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">23519</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3734</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">17422</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2363</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2017">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">23428</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2145</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">19380</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1903</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2018">
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2361</inicial>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2302</final>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">19651</anual>
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">24314</total>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2019">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">23978</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2287</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">19809</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1882</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2020">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">24599</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3150</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">19418</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2031</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2021">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">24877</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2060</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">20995</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1822</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2022">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">24925</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2386</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">20785</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1754</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2023">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">25695</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2204</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">21449</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2042</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2024">
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3801</inicial>
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">28116</total>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">21589</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2726</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2025">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">30871</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3438</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">25582</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1851</final>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/2026">
+	<total xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">692</total>
+	<inicial xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">376</inicial>
+	<anual xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">54</anual>
+	<final xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/djb/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">262</final>
+</rdf:Description>
+
+</rdf:RDF>

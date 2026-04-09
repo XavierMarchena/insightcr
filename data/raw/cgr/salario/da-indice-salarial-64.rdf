@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns:pav="http://pav-ontology.github.io/pav/"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	xmlns:dqv="http://www.w3.org/ns/dqv#"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:dcat="http://www.w3.org/ns/dcat#"
+	xmlns:prov="http://www.w3.org/ns/prov#"
+	xmlns:foaf="http://xmlns.com/foaf/0.1/">
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/trabajador-auxiliar">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Trabajador Auxiliar</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">420150</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/conductor">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Conductor</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">447350</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/mensajero">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Mensajero</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">447350</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/oficial-de-seguridad">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Oficial de Seguridad</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">447350</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/oficinista">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Oficinista</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">476050</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/supervisor-de-seguridad">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Supervisor de Seguridad</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">476050</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/trabajador-especializado-1">
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3</categoria>
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Trabajador Especializado 1</clase>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">476050</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/secretaria">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Secretaria</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">4</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">500450</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/trabajador-especializado-2">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Trabajador Especializado 2</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">4</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">500450</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/supervisor-administrativo">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Supervisor Administrativo</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">5</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">527350</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/auxiliar-de-fiscalizador">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Auxiliar de Fiscalizador</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">6</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">535650</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/secretaria-de-gerencia">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Secretaria de Gerencia</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">6</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">535650</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/secretaria-de-despacho">
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">7</categoria>
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Secretaria de Despacho</clase>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">550750</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/fiscalizador-asistente">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Fiscalizador Asistente</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">8</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">579150</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/fiscalizador-asociado">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Fiscalizador Asociado</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">9</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1222052</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/fiscalizador">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Fiscalizador</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">10</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1755289</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/asistente">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Asistente</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">11</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2119189</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/asistente-tcnico">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Asistente Técnico</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">11</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2119189</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/oficial-de-seguridad-de-la-inf">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Oficial de Seguridad de la Inf</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">11</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2119189</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/jefe-de-unidad">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Jefe de Unidad</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">12</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2483376</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/asesor">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Asesor</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">13</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3302076</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/auditor-interno">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Auditor Interno</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">13</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3302076</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/gerente-de-reaasociado">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Gerente de Área/Asociado</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">13</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3302076</salario_global>
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Gerente de Área/Asociado</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">13</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">3302076</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/gerente-de-divisin">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Gerente de División</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">14</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">4360413</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/subcontralor-a-general">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Subcontralor (a) General</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">15</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">5423713</salario_global>
+</rdf:Description>
+
+<rdf:Description rdf:about="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/contralor-a-general">
+	<clase xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/">Contralor (a) General</clase>
+	<categoria xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">16</categoria>
+	<salario_global xmlns="https://cgrfiles.cgr.go.cr/publico/docsweb/documentos/cgr-transp/datos-abiertos/salario/" rdf:datatype="http://www.w3.org/2001/XMLSchema#int">5740000</salario_global>
+</rdf:Description>
+
+</rdf:RDF>

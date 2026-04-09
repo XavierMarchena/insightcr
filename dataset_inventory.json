@@ -1,0 +1,80 @@
+{
+  "scraped_at": "2026-03-30T19:45:00",
+  "total_datasets": 8,
+  "successful": 8,
+  "failed": 0,
+  "datasets": [
+    {
+      "name": "historico_compras_2016_2021",
+      "url": "https://datosabiertos.inec.cr/es/dataset/historico-de-compras-2016-2021",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/AdHistoricocompras%202016-2021DATOS%20ABIERTOS.csv",
+      "file_path": "data/raw/historico_compras_2016_2021.csv",
+      "format": "CSV (comma)",
+      "records": 2261,
+      "downloaded_at": "2026-03-30T18:37:33"
+    },
+    {
+      "name": "procedimientos_2024",
+      "url": "https://datosabiertos.inec.cr/es/dataset/procedimientos-enero-diciembre-2024",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/Procedimientos%20enero%20a%20diciembre%202024%20INEC.csv",
+      "file_path": "data/raw/procedimientos_2024.csv",
+      "format": "CSV (semicolon)",
+      "records": 321,
+      "downloaded_at": "2026-03-30T19:00:00"
+    },
+    {
+      "name": "procedimientos_2025_q2",
+      "url": "https://datosabiertos.inec.cr/es/dataset/procedimientos-abril-junio-2025",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/Reporte%20de%20procedimientos%20abril%20a%20junio%202025-%20CSV.csv",
+      "file_path": "data/raw/procedimientos_2025_q2.csv",
+      "format": "CSV (semicolon)",
+      "records": 145,
+      "downloaded_at": "2026-03-30T19:00:00"
+    },
+    {
+      "name": "asesorias_2025",
+      "url": "https://datosabiertos.inec.cr/es/dataset/asesorias-enero-abril-2025",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/Asesorias%20externa%20%20enero%20a%20abril%202025-CSV_0.csv",
+      "file_path": "data/raw/asesorias_2025.csv",
+      "format": "CSV (semicolon)",
+      "records": 21,
+      "downloaded_at": "2026-03-30T19:00:00"
+    },
+    {
+      "name": "asesorias_enero_diciembre_2024",
+      "url": "https://datosabiertos.inec.cr/es/dataset/asesorias-enero-diciembre-2024",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/Asesorias%20enero%20a%20diciembre%202024.csv",
+      "file_path": "data/raw/asesorias_enero_diciembre_2024.csv",
+      "format": "CSV (semicolon)",
+      "records": 22,
+      "downloaded_at": "2026-03-30T19:43:00"
+    },
+    {
+      "name": "procedimientos_enero_abril_2025",
+      "url": "https://datosabiertos.inec.cr/es/dataset/procedimientos-enero-abril-2025",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/Procedimientos%20enero%20a%20abril%202025-CSV.csv",
+      "file_path": "data/raw/procedimientos_enero_abril_2025.csv",
+      "format": "CSV (semicolon)",
+      "records": 145,
+      "downloaded_at": "2026-03-30T19:43:00"
+    },
+    {
+      "name": "presupuesto_extraordinario_2022_01",
+      "url": "https://datosabiertos.inec.cr/es/dataset/presupuesto-extraordinario-01-2022",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/adPRESUP-EXTRAORDI-01-2022.csv",
+      "file_path": "data/raw/presupuesto_extraordinario_2022_01.csv",
+      "format": "CSV (semicolon)",
+      "records": 75,
+      "downloaded_at": "2026-03-30T19:38:00"
+    },
+    {
+      "name": "ingresos_gastos_presupuesto_2022",
+      "url": "https://datosabiertos.inec.cr/es/dataset/presupuesto-ordinario-2022",
+      "download_url": "https://datosabiertos.inec.cr/sites/default/files/adINGRESOS-GASTOS-PRESUP-ORDINARIO-2022.csv",
+      "file_path": "data/raw/ingresos_gastos_presupuesto_2022.csv",
+      "format": "CSV (semicolon)",
+      "records": 48,
+      "downloaded_at": "2026-03-30T19:38:00"
+    }
+  ]
+}
